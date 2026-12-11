@@ -1,6 +1,6 @@
 本地测试命令
-npx wrangler pages dev . --r2=CONTENT_BUCKET
+npx wrangler pages dev . --r2=BUCKET
 本地测试链接
 http://localhost:8788/
 本地测试数据链接
-http://localhost:8788/cdn-cgi/local/explorer/r2/CONTENT_BUCKET?delimiter=true&prefix=math%2F
+http://localhost:8788/cdn-cgi/local/explorer/

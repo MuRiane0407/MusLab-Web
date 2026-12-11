@@ -1,6 +1,6 @@
 export async function onRequestGet(context) {
   const { env } = context;
-  const bucket = env.CONTENT_BUCKET;
+  const bucket = env.BUCKET;
 
   try {
     // 1. 列出所有content下的对象
