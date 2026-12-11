@@ -1,0 +1,4 @@
+本地测试服务器
+http://localhost:8788/
+本地测试桶
+http://localhost:8788/cdn-cgi/local/explorer/r2/CONTENT_BUCKET?delimiter=true&prefix=math%2F
