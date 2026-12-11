@@ -3,18 +3,18 @@ export async function onRequestGet(context) {
   const bucket = env.CONTENT_BUCKET;
 
   try {
-    // 1. 列出所有对象
-    const listed = await bucket.list();
+    // 1. 列出所有content下的对象
+    const listed = await bucket.list({ prefix: 'content/' });
     const objects = listed.objects;
 
     // 2. 从 key 中解析分类：分类名/文件名.json
     const categoryMap = {};
     for (const obj of objects) {
       const parts = obj.key.split('/');
-      // parts: ['分类名', '文件名.json']
-      if (parts.length < 2 || !parts[1].endsWith('.json')) continue;
+      // parts: ['content' ,'分类名', '文件名.json']
+      if (parts.length < 3 || !parts[2].endsWith('.json')) continue;
 
-      const category = parts[0];
+      const category = parts[1];
       if (!categoryMap[category]) {
         categoryMap[category] = [];
       }
